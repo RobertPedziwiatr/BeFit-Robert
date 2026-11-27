@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "Start"; }
+<section class="hero"><h1>BeFit</h1><p>Notuj treningi, zapisuj wykonane ćwiczenia i śledź postępy z ostatnich 4 tygodni.</p>
+<a class="btn" asp-controller="ExerciseTypes" asp-action="Index">Przeglądaj ćwiczenia</a>
+@if (User.Identity?.IsAuthenticated == true) { <a class="btn secondary" asp-controller="TrainingSessions" asp-action="Create">Dodaj trening</a> }
+else { <a class="btn secondary" asp-area="Identity" asp-page="/Account/Register">Załóż konto</a> }
+</section>
+<div class="cards"><article><h2>1. Trening</h2><p>Dodaj sesję wraz z godziną rozpoczęcia i zakończenia.</p></article>
+<article><h2>2. Ćwiczenia</h2><p>Przypisz wykonane ćwiczenia, obciążenie, serie i powtórzenia.</p></article>
+<article><h2>3. Statystyki</h2><p>Zobacz własne wyniki z ostatnich 28 dni.</p></article></div>

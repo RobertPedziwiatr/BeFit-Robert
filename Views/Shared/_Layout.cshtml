@@ -1,0 +1,41 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - BeFit</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header><nav class="nav container">
+    <a asp-controller="Home" asp-action="Index" class="brand">BeFit</a>
+    <a asp-controller="ExerciseTypes" asp-action="Index">Rodzaje ćwiczeń</a>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <a asp-controller="TrainingSessions" asp-action="Index">Moje treningi</a>
+        <a asp-controller="PerformedExercises" asp-action="Index">Wykonane ćwiczenia</a>
+        <a asp-controller="Statistics" asp-action="Index">Statystyki</a>
+    }
+    <span class="grow"></span>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <span class="account">@User.Identity?.Name</span>
+        <form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home")">
+            <button type="submit" class="link-button">Wyloguj się</button>
+        </form>
+    }
+    else
+    {
+        <a asp-area="Identity" asp-page="/Account/Register">Rejestracja</a>
+        <a asp-area="Identity" asp-page="/Account/Login">Logowanie</a>
+    }
+</nav></header>
+<main class="container">
+@if (TempData["Error"] is string msg) { <div class="alert">@msg</div> }
+@RenderBody()
+</main>
+<footer class="container">BeFit • aplikacja treningowa w ASP.NET Core MVC</footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body></html>

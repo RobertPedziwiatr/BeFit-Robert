@@ -1,0 +1,4 @@
+@model PerformedExercise
+@{ ViewData["Title"] = "Szczegóły wykonanego ćwiczenia"; }<h1>@Model.ExerciseType?.Name</h1>
+<dl><dt>Sesja treningowa</dt><dd>@Model.TrainingSession?.StartAt.ToString("dd.MM.yyyy HH:mm")</dd><dt>Obciążenie</dt><dd>@Model.WeightKg.ToString("0.##") kg</dd><dt>Liczba serii</dt><dd>@Model.Sets</dd><dt>Powtórzenia w serii</dt><dd>@Model.Repetitions</dd></dl>
+<a asp-action="Index">Wróć do listy</a>

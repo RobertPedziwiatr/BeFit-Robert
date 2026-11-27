@@ -1,0 +1,5 @@
+@model ExerciseType
+<div asp-validation-summary="All" class="validation"></div>
+<div class="field"><label asp-for="Name"></label><input asp-for="Name" maxlength="100" required /><span asp-validation-for="Name" class="validation"></span></div>
+<div class="field"><label asp-for="Description"></label><textarea asp-for="Description" maxlength="300"></textarea><span asp-validation-for="Description" class="validation"></span></div>
+<button type="submit" class="btn">Zapisz</button> <a asp-action="Index">Anuluj</a>

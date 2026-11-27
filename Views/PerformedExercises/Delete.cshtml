@@ -1,0 +1,4 @@
+@model PerformedExercise
+@{ ViewData["Title"] = "Usuń wykonane ćwiczenie"; }<h1>Usunąć wykonane ćwiczenie?</h1>
+<p>@Model.ExerciseType?.Name, @Model.TrainingSession?.StartAt.ToString("dd.MM.yyyy HH:mm")</p>
+<form method="post" asp-action="Delete" asp-route-id="@Model.Id"><button class="btn danger" type="submit">Potwierdź usunięcie</button> <a asp-action="Index">Anuluj</a></form>

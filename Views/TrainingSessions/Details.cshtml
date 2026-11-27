@@ -1,0 +1,7 @@
+@model TrainingSession
+@{ ViewData["Title"] = "Szczegóły treningu"; }<h1>Trening: @Model.StartAt.ToString("dd.MM.yyyy HH:mm")</h1>
+<p><strong>Zakończenie:</strong> @Model.EndAt.ToString("dd.MM.yyyy HH:mm")</p><p><strong>Notatka:</strong> @Model.Notes</p>
+<a class="btn" asp-controller="PerformedExercises" asp-action="Create" asp-route-sessionId="@Model.Id">Dodaj wykonane ćwiczenie</a>
+<h2>Wykonane ćwiczenia</h2><table><thead><tr><th>Ćwiczenie</th><th>Obciążenie</th><th>Serie</th><th>Powtórzenia w serii</th></tr></thead><tbody>
+@foreach (var x in Model.PerformedExercises) { <tr><td>@x.ExerciseType?.Name</td><td>@x.WeightKg.ToString("0.##") kg</td><td>@x.Sets</td><td>@x.Repetitions</td></tr> }
+</tbody></table><p><a asp-action="Index">Wróć do treningów</a></p>

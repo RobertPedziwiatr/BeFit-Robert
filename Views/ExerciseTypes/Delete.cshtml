@@ -1,0 +1,4 @@
+@model ExerciseType
+@{ ViewData["Title"] = "Usuń rodzaj ćwiczenia"; }<h1>Usunąć rodzaj ćwiczenia?</h1><p>@Model.Name</p>
+<p>Ćwiczenia wykorzystywanego w historii treningów nie można usunąć.</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post"><button class="btn danger" type="submit">Potwierdź usunięcie</button> <a asp-action="Index">Anuluj</a></form>

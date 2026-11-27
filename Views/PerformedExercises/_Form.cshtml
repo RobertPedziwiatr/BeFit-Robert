@@ -1,0 +1,8 @@
+@model PerformedExercise
+<div asp-validation-summary="All" class="validation"></div>
+<div class="field"><label asp-for="TrainingSessionId"></label><select asp-for="TrainingSessionId" asp-items="ViewBag.Sessions"><option value="0">Wybierz własny trening</option></select><span asp-validation-for="TrainingSessionId" class="validation"></span></div>
+<div class="field"><label asp-for="ExerciseTypeId"></label><select asp-for="ExerciseTypeId" asp-items="ViewBag.Types"><option value="0">Wybierz ćwiczenie</option></select><span asp-validation-for="ExerciseTypeId" class="validation"></span></div>
+<div class="field"><label asp-for="WeightKg"></label><input asp-for="WeightKg" type="number" step="0.01" min="0" max="1000"/><span asp-validation-for="WeightKg" class="validation"></span></div>
+<div class="field"><label asp-for="Sets"></label><input asp-for="Sets" type="number" min="1" max="100"/><span asp-validation-for="Sets" class="validation"></span></div>
+<div class="field"><label asp-for="Repetitions"></label><input asp-for="Repetitions" type="number" min="1" max="1000"/><span asp-validation-for="Repetitions" class="validation"></span></div>
+<button class="btn" type="submit">Zapisz</button> <a asp-action="Index">Anuluj</a>

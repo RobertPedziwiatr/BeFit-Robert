@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+appsettings.Local.json
+.env
+
+# Hasło lokalnego administratora generowane przy pierwszym uruchomieniu
+ADMIN_DANE_LOKALNE.txt

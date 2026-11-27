@@ -1,0 +1,4 @@
+@model TrainingSession
+@{ ViewData["Title"] = "Usuń trening"; }<h1>Usunąć trening?</h1>
+<p>@Model.StartAt.ToString("dd.MM.yyyy HH:mm")</p><p>Usunięte zostaną również ćwiczenia zapisane w tej sesji.</p>
+<form method="post" asp-action="Delete" asp-route-id="@Model.Id"><button class="btn danger" type="submit">Potwierdź usunięcie</button> <a asp-action="Index">Anuluj</a></form>

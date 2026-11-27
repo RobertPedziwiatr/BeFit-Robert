@@ -1,0 +1,7 @@
+@model IEnumerable<StatisticsRow>
+@{ ViewData["Title"] = "Moje statystyki"; }<h1>Moje statystyki</h1>
+<p>Ostatnie 4 tygodnie, od @(((DateTime)ViewBag.Since).ToString("dd.MM.yyyy HH:mm")) do teraz. Liczone według momentu rozpoczęcia sesji.</p>
+<table><thead><tr><th>Ćwiczenie</th><th>Liczba wykonań</th><th>Łączne powtórzenia</th><th>Średnie obciążenie</th><th>Maksymalne obciążenie</th></tr></thead><tbody>
+@foreach (var row in Model) { <tr><td>@row.ExerciseName</td><td>@row.TimesPerformed</td><td>@row.TotalRepetitions</td><td>@row.AverageWeight.ToString("0.##") kg</td><td>@row.MaximumWeight.ToString("0.##") kg</td></tr> }
+</tbody></table>
+@if (!Model.Any()) { <p>Brak danych z ostatnich czterech tygodni.</p> }

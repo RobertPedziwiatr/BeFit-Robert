@@ -1,0 +1,8 @@
+@model IEnumerable<TrainingSession>
+@{ ViewData["Title"] = "Moje treningi"; }<h1>Moje treningi</h1>
+<a asp-action="Create" class="btn">Dodaj trening</a>
+<table><thead><tr><th>Rozpoczęcie</th><th>Zakończenie</th><th>Notatka</th><th>Opcje</th></tr></thead><tbody>
+@foreach (var x in Model) { <tr><td>@x.StartAt.ToString("dd.MM.yyyy HH:mm")</td><td>@x.EndAt.ToString("dd.MM.yyyy HH:mm")</td><td>@x.Notes</td>
+<td><a asp-action="Details" asp-route-id="@x.Id">Szczegóły</a> <a asp-action="Edit" asp-route-id="@x.Id">Edytuj</a> <a asp-action="Delete" asp-route-id="@x.Id">Usuń</a></td></tr> }
+</tbody></table>
+@if (!Model.Any()) { <p>Nie masz jeszcze żadnych treningów.</p> }

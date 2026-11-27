@@ -1,0 +1,3 @@
+@model TrainingSession
+@{ ViewData["Title"] = "Edytuj trening"; }<h1>Edytuj trening</h1>
+<form method="post" asp-action="Edit" asp-route-id="@Model.Id"><partial name="_Form" model="Model" /></form>

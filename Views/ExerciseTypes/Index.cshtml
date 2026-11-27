@@ -1,0 +1,9 @@
+@model IEnumerable<ExerciseType>
+@{ ViewData["Title"] = "Rodzaje ćwiczeń"; }
+<h1>Rodzaje ćwiczeń</h1><p>Lista dostępna również bez logowania.</p>
+@if (User.IsInRole("Administrator")) { <a class="btn" asp-action="Create">Dodaj rodzaj ćwiczenia</a> }
+<table><thead><tr><th>Nazwa</th><th>Opis</th><th>Opcje</th></tr></thead><tbody>
+@foreach (var x in Model) { <tr><td>@x.Name</td><td>@x.Description</td><td><a asp-action="Details" asp-route-id="@x.Id">Szczegóły</a>
+@if (User.IsInRole("Administrator")) { <a asp-action="Edit" asp-route-id="@x.Id">Edytuj</a> <a asp-action="Delete" asp-route-id="@x.Id">Usuń</a> }</td></tr> }
+</tbody></table>
+@if (!Model.Any()) { <p>Nie dodano jeszcze żadnych rodzajów ćwiczeń. Administrator może uzupełnić listę.</p> }

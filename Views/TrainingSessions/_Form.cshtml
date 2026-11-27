@@ -1,0 +1,6 @@
+@model TrainingSession
+<div asp-validation-summary="All" class="validation"></div>
+<div class="field"><label asp-for="StartAt"></label><input asp-for="StartAt" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" required /><span asp-validation-for="StartAt" class="validation"></span></div>
+<div class="field"><label asp-for="EndAt"></label><input asp-for="EndAt" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" required /><span asp-validation-for="EndAt" class="validation"></span></div>
+<div class="field"><label asp-for="Notes"></label><textarea asp-for="Notes" maxlength="300"></textarea><span asp-validation-for="Notes" class="validation"></span></div>
+<button type="submit" class="btn">Zapisz</button> <a asp-action="Index">Anuluj</a>

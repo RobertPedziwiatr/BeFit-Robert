@@ -1,0 +1,8 @@
+@model IEnumerable<PerformedExercise>
+@{ ViewData["Title"] = "Wykonane ćwiczenia"; }<h1>Wykonane ćwiczenia</h1>
+<a class="btn" asp-action="Create">Dodaj wykonane ćwiczenie</a>
+<table><thead><tr><th>Data treningu</th><th>Ćwiczenie</th><th>Obciążenie</th><th>Serie</th><th>Powtórzenia</th><th>Opcje</th></tr></thead><tbody>
+@foreach (var x in Model) { <tr><td>@x.TrainingSession?.StartAt.ToString("dd.MM.yyyy HH:mm")</td><td>@x.ExerciseType?.Name</td><td>@x.WeightKg.ToString("0.##") kg</td><td>@x.Sets</td><td>@x.Repetitions</td>
+<td><a asp-action="Details" asp-route-id="@x.Id">Szczegóły</a> <a asp-action="Edit" asp-route-id="@x.Id">Edytuj</a> <a asp-action="Delete" asp-route-id="@x.Id">Usuń</a></td></tr> }
+</tbody></table>
+@if (!Model.Any()) { <p>Nie dodano wykonanych ćwiczeń. Najpierw utwórz trening i wybierz rodzaj ćwiczenia z listy administratora.</p> }
